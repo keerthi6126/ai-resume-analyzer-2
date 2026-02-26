@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Smart Resume Analyzer</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-transparent">
+        <div class="container">
+            <span class="navbar-brand fw-bold"></span> <!-- Left empty as requested -->
+            <div class="ms-auto">
+                <span class="text-white me-3">Welcome, {{ session['user']['name'] if session.get('user') else 'Guest' }}</span>
+                <a href="{{ url_for('logout') }}" class="btn btn-sm btn-outline-danger">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero-section">
+        <div class="container">
+            <h1 class="hero-title">AI Smart Resume Analyzer</h1>
+            <p class="lead text-muted">Improve Your Resume. Boost Your Career.</p>
+        </div>
+    </header>
+
+    <main class="container my-5">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="card p-4">
+                    <form id="uploadForm">
+                        <div class="mb-4 position-relative">
+                            <label class="form-label fw-bold">Targeted Job Role</label>
+                            <input type="text" id="roleSearch" name="role" class="form-control bg-dark border-secondary text-white" placeholder="Search for a role (e.g. AI Engineer)" required autocomplete="off">
+                            <div id="roleSuggestions" class="list-group position-absolute w-100 mt-1" style="z-index: 1000; display: none;">
+                                <button type="button" class="list-group-item list-group-item-action bg-dark text-white border-secondary">Data Scientist</button>
+                                <button type="button" class="list-group-item list-group-item-action bg-dark text-white border-secondary">AI Engineer</button>
+                                <button type="button" class="list-group-item list-group-item-action bg-dark text-white border-secondary">Web Developer</button>
+                                <button type="button" class="list-group-item list-group-item-action bg-dark text-white border-secondary">Machine Learning Engineer</button>
+                                <button type="button" class="list-group-item list-group-item-action bg-dark text-white border-secondary">Data Analyst</button>
+                            </div>
+                        </div>
+                        <div class="mb-4">
+                            <label class="form-label fw-bold">Upload Resume (PDF or TXT)</label>
+                            <input type="file" name="resume" class="form-control bg-dark border-secondary text-white" accept=".pdf,.txt" required id="resumeUpload">
+                        </div>
+                        <div class="text-center">
+                            <button type="submit" class="btn btn-gradient px-5">Analyze Resume</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - AI Smart Resume Analyzer</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="login-container">
+        <div class="card p-5 text-center" style="max-width: 450px; width: 100%;">
+            <h2 class="mb-4 fw-bold">Welcome Back</h2>
+            <p class="text-muted mb-5">Login to analyze your resume and generate your career roadmap.</p>
+            
+            <form method="POST">
+                <div class="mb-3 text-start">
+                    <label class="form-label">Email Address</label>
+                    <input type="email" name="email" class="form-control bg-dark border-secondary text-white" placeholder="name@company.com" required>
+                </div>
+                <div class="mb-4 text-start">
+                    <label class="form-label">Password</label>
+                    <input type="password" name="password" class="form-control bg-dark border-secondary text-white" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="btn btn-gradient w-100 mb-3">Login</button>
+            </form>
+            
+            <div class="position-relative my-4">
+                <hr class="text-secondary">
+                <span class="position-absolute top-50 start-50 translate-middle bg-card-bg px-2 text-muted" style="background: #1e293b;">OR</span>
+            </div>
+            
+            <a href="{{ url_for('login_google') }}" class="btn btn-outline-light w-100 d-flex align-items-center justify-content-center">
+                <img src="https://www.gstatic.com/images/branding/product/1x/gsa_512dp.png" width="20" class="me-2" alt="Google">
+                Login with Google
+            </a>
+        </div>
+    </div>
+</body>
+</html>

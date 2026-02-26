@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - AI Smart Resume Analyzer</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-transparent">
+        <div class="container">
+            <a href="{{ url_for('index') }}" class="btn btn-sm btn-outline-light">Back to Home</a>
+            <div class="ms-auto">
+                <a href="{{ url_for('download_report') }}" class="btn btn-gradient btn-sm">Download Report (PDF)</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="dashboard-container">
+        <div class="row g-4">
+            <!-- Summary Stats -->
+            <div class="col-md-3">
+                <div class="card p-4 text-center h-100">
+                    <h5 class="text-muted mb-3">Resume Score</h5>
+                    <div class="progress-ring">
+                        <svg width="150" height="150">
+                            <circle class="progress-ring__background" stroke="#334155" stroke-width="10" fill="transparent" r="65" cx="75" cy="75"/>
+                            <circle id="resumeScoreCircle" class="progress-ring__circle" stroke="#06b6d4" stroke-width="10" stroke-linecap="round" fill="transparent" r="65" cx="75" cy="75" data-score="{{ data['score'] }}"/>
+                        </svg>
+                        <div class="progress-text text-info">{{ data['score'] }}%</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card p-4 text-center h-100">
+                    <h5 class="text-muted mb-3">ATS Compatibility</h5>
+                    <div class="progress-ring">
+                        <svg width="150" height="150">
+                            <circle class="progress-ring__background" stroke="#334155" stroke-width="10" fill="transparent" r="65" cx="75" cy="75"/>
+                            <circle id="atsCompatibilityCircle" class="progress-ring__circle" stroke="#10b981" stroke-width="10" stroke-linecap="round" fill="transparent" r="65" cx="75" cy="75" data-score="{{ data['ats_compatibility'] }}"/>
+                        </svg>
+                        <div class="progress-text text-success">{{ data['ats_compatibility'] }}%</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card p-4 text-center">
+                    <h5 class="text-muted">Job Match</h5>
+                    <div class="display-4 fw-bold text-primary">{{ data['job_match'] }}%</div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card p-4 text-center">
+                    <h5 class="text-muted">Experience</h5>
+                    <div class="h3 fw-bold mt-2">{{ data['experience_level'] }}</div>
+                </div>
+            </div>
+
+            <!-- Charts and Skills -->
+            <div class="col-md-6">
+                <div class="card p-4 h-100">
+                    <h5>Skill Match Analysis</h5>
+                    <div class="chart-container">
+                        <canvas id="skillChart" data-found="{{ data['found_skills']|length }}" data-missing="{{ data['missing_skills']|length }}"></canvas>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card p-4 h-100">
+                    <h5>Skills Breakdown</h5>
+                    <div class="mb-4">
+                        <h6>Found Skills</h6>
+                        {% for skill in data['found_skills'] %}
+                            <span class="skill-badge skill-found">{{ skill }}</span>
+                        {% endfor %}
+                    </div>
+                    <div>
+                        <h6>Missing Skills</h6>
+                        {% for skill in data['missing_skills'] %}
+                            <span class="skill-badge skill-missing">{{ skill }}</span>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Roadmap -->
+            <div class="col-md-12">
+                <div class="card p-4">
+                    <h5 class="mb-4">Personalized Career Roadmap for {{ data['target_role'] }}</h5>
+                    <div class="timeline">
+                        {% set roadmap_lines = data['roadmap'].split('\n') %}
+                        {% for line in roadmap_lines %}
+                            {% if line.strip() %}
+                                {% if line.strip()[0].isdigit() and (line.strip()[1] == '.' or line.strip()[2] == '.') %}
+                                    <div class="timeline-item">
+                                        <div class="timeline-title">{{ line.strip() }}</div>
+                                {% else %}
+                                        <div class="text-muted ms-3">{{ line.strip() }}</div>
+                                {% endif %}
+                                {% if loop.nextitem is defined and loop.nextitem.strip() and loop.nextitem.strip()[0].isdigit() %}
+                                    </div>
+                                {% endif %}
+                            {% endif %}
+                        {% endfor %}
+                        {% if data['roadmap'].strip() %}
+                            </div>
+                        {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interview Tips -->
+            <div class="col-md-12">
+                <div class="card p-4">
+                    <h5>Interview Preparation Tips</h5>
+                    <ul>
+                        <li>Practice common behavioral questions using the STAR method.</li>
+                        <li>Review technical concepts related to {{ data['target_role'] }}.</li>
+                        <li>Prepare insightful questions to ask the interviewer.</li>
+                        <li>Research the company culture and recent projects.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
